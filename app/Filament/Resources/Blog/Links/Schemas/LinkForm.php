@@ -6,6 +6,8 @@ use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\FusedGroup;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
 class LinkForm
@@ -14,13 +16,20 @@ class LinkForm
     {
         return $schema
             ->components([
-                TextInput::make('title')
-                    ->maxLength(255)
-                    ->required(),
-                ColorPicker::make('color')
-                    ->required()
-                    ->hex()
-                    ->hexColor(),
+                Section::make()
+                    ->schema([
+                        FusedGroup::make()
+                            ->schema([
+                                TextInput::make('title')
+                                    ->maxLength(255)
+                                    ->required(),
+                                ColorPicker::make('color')
+                                    ->required()
+                                    ->hex()
+                                    ->hexColor(),
+                            ])
+                            ->label('Test')
+                            ->columns(2),
                 Textarea::make('description')
                     ->maxLength(1024)
                     ->required()
@@ -33,6 +42,7 @@ class LinkForm
                 SpatieMediaLibraryFileUpload::make('image')
                     ->collection('link-images')
                     ->acceptedFileTypes(['image/jpeg']),
+                    ]),
             ]);
     }
 }
