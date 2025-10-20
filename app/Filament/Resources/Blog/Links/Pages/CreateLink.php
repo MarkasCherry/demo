@@ -13,6 +13,8 @@ class CreateLink extends CreateRecord
 
     protected static string $resource = LinkResource::class;
 
+    public static bool $formActionsAreSticky = true;
+
     protected function getHeaderActions(): array
     {
         return [
